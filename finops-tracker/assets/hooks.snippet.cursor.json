@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionEnd": [
+      { "command": "python3 <ABS_PATH>/scripts/aggregate.py --platform cursor --event session_end", "timeout": 10 }
+    ],
+    "subagentStop": [
+      { "command": "python3 <ABS_PATH>/scripts/aggregate.py --platform cursor --event subagent_stop", "timeout": 10 }
+    ],
+    "preCompact": [
+      { "command": "python3 <ABS_PATH>/scripts/aggregate.py --platform cursor --event pre_compact", "timeout": 10 }
+    ],
+    "stop": [
+      { "command": "python3 <ABS_PATH>/scripts/aggregate.py --platform cursor --event turn_stop", "timeout": 10 }
+    ],
+    "afterAgentResponse": [
+      { "command": "python3 <ABS_PATH>/scripts/aggregate.py --platform cursor --event agent_response", "timeout": 10 }
+    ],
+    "afterAgentThought": [
+      { "command": "python3 <ABS_PATH>/scripts/aggregate.py --platform cursor --event agent_thought", "timeout": 10 }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python3 <ABS_PATH>/scripts/statusline.py"
+  },
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 <ABS_PATH>/scripts/aggregate.py --event session_end"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 <ABS_PATH>/scripts/aggregate.py --event subagent_stop"
+          }
+        ]
+      }
+    ]
+  }
+}

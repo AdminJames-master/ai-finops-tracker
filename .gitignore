@@ -1,0 +1,24 @@
+# --- finops-tracker: dados crus sao LOCAIS e nunca versionados ---
+# Politica completa: finops-tracker/references/FINOPS.md
+.cursor/finops/
+.claude/finops/
+.claude/state/
+
+# docs/ e' ignorado; apenas o resumo sanitizado (docs/finops/) e' versionavel
+docs/*
+!docs/finops/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+*.bak.*
