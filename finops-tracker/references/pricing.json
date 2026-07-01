@@ -3,7 +3,7 @@
     "currency": "USD",
     "unit": "per_million_tokens",
     "updated": "2026-06-30",
-    "source": "Claude platform docs + Cursor model slugs (estimated)",
+    "source": "Precos canonicos do James (CLAUDE.md §8 / pesquisa/benchmark-llms-pricing-2026-06.md, 4 tiers) para a familia Claude; slugs Cursor/Codex sao aproximacoes.",
     "cache_multipliers": {
       "read": 0.1,
       "write_5m": 1.25,
@@ -17,24 +17,25 @@
       "_doc": "Modelo agentico do Cursor (sem /usage fiel). context_resend_factor = fracao media do contexto relida (cache) por turno subsequente; system_overhead_tokens = system prompt + ferramentas nao vistos no texto; thinking_fallback_ratio = multiplicador de thinking quando NAO ha afterAgentThought medido (0 = nao inventa). CALIBRAR comparando o estimado com o /usage real do Cursor quando disponivel."
     },
     "estimated_pending_reconciliation": [
-      "fable-5",
-      "claude-fable-5",
-      "gpt-5.5",
-      "openai/gpt-5.5"
+      "composer-2-fast",
+      "composer-2.5-fast",
+      "gpt-5-codex",
+      "gpt-5.3-codex",
+      "gpt-5-medium"
     ],
-    "reconcile_with": "valores ESTIMADOS — RECONCILIAR com a fonte canonica de preco do James (CLAUDE.md §8 / benchmark-llms-pricing / pricing_version do BillingCredits). Nao sao precos oficiais.",
+    "reconcile_with": "Familia Claude RECONCILIADA (30/06) com a fonte canonica (CLAUDE.md §8 / benchmark-llms-pricing-2026-06 / pricing_version do BillingCredits). Pendentes = slugs Cursor/Codex (composer-* e gpt-5/gpt-5.3 variantes): atualizar quando o Cursor publicar pricing oficial.",
     "notes": [
       "Multiplicadores de cache incidem sobre o preco de INPUT do modelo.",
       "No Cursor, custo e' estimado via transcript/heuristica ate haver usage nativo nos hooks.",
-      "Chaves composer-* e gpt-* sao aproximacoes — atualize quando Cursor publicar pricing oficial.",
+      "Chaves composer-* e gpt-5/gpt-5.3 (codex/medium) sao aproximacoes — atualize quando Cursor publicar pricing oficial.",
       "Quando ha snapshot statusLine com cost, o total e' autoritativo (Claude Code).",
-      "fable-5/claude-fable-5 (Tier 4 — Planejamento Avancado, §18): placeholder CONSERVADOR-ALTO, o mais caro da tabela (>= opus-4-8). Valor provisorio para NAO subfaturar o tier mais caro; RECONCILIAR com a fonte canonica (ver _meta.reconcile_with). Nunca deve cair em default.",
-      "gpt-5.5 / openai/gpt-5.5: valor ESTIMADO (familia gpt-5); RECONCILIAR quando houver pricing oficial."
+      "fable-5/claude-fable-5 (Tier 4 — Planejamento Avancado, §18): RECONCILIADO em 30/06 para 10/50 (canonico, = 2x o Opus 4.8). O placeholder anterior 20/100 era conservador-alto (2x acima) e superestimava o custo do tier mais caro. Nunca deve cair em default.",
+      "gpt-5.5 / openai/gpt-5.5 / gpt-5.5-medium (flagship OpenAI, FALLBACK nao-tier): RECONCILIADO em 30/06 para 5/30 (benchmark canonico). Antes 2.5/10 (subestimado — era o nivel gpt-5/gpt-4o)."
     ]
   },
   "models": {
-    "claude-fable-5":    { "input": 20.0, "output": 100.0 },
-    "fable-5":           { "input": 20.0, "output": 100.0 },
+    "claude-fable-5":    { "input": 10.0, "output": 50.0 },
+    "fable-5":           { "input": 10.0, "output": 50.0 },
     "claude-opus-4-8":   { "input": 5.0,  "output": 25.0 },
     "claude-opus-4-7":   { "input": 5.0,  "output": 25.0 },
     "claude-opus-4-6":   { "input": 5.0,  "output": 25.0 },
@@ -52,9 +53,9 @@
     "gpt-5-codex":       { "input": 2.5,  "output": 10.0 },
     "gpt-5.3-codex":     { "input": 2.5,  "output": 10.0 },
     "gpt-5-medium":      { "input": 2.5,  "output": 10.0 },
-    "gpt-5.5-medium":    { "input": 2.5,  "output": 10.0 },
-    "gpt-5.5":           { "input": 2.5,  "output": 10.0 },
-    "openai/gpt-5.5":    { "input": 2.5,  "output": 10.0 },
+    "gpt-5.5-medium":    { "input": 5.0,  "output": 30.0 },
+    "gpt-5.5":           { "input": 5.0,  "output": 30.0 },
+    "openai/gpt-5.5":    { "input": 5.0,  "output": 30.0 },
     "gpt-4o":            { "input": 2.5,  "output": 10.0 },
     "default":           { "input": 3.0,  "output": 15.0 }
   }
